@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VISAN - Tienda Virtual de Productos Naturales</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="https://res.cloudinary.com/dkrx51gvm/image/upload/v1761427624/ORIGINAL_ir2uhr.png" alt="VISAN Logo" class="logo">
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#products" class="nav-link">Productos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#recipes" class="nav-link">Recetas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#wellness" class="nav-link">Bienestar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#promotions" class="nav-link">Promociones</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#videos" class="nav-link">Videos</a>
+                    </li>
+                </ul>
+                <div class="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="floating-logos">
+                <img src="https://res.cloudinary.com/dkrx51gvm/image/upload/v1761427622/ISO_ORIGINAL_xbz3cz.png" alt="VISAN" class="floating-logo logo-1">
+                <img src="https://res.cloudinary.com/dkrx51gvm/image/upload/v1761427622/ISO_BLANCO_jejqmw.png" alt="VISAN" class="floating-logo logo-2">
+                <img src="https://res.cloudinary.com/dkrx51gvm/image/upload/v1761427622/ISO_NEGRO_s8cnaj.png" alt="VISAN" class="floating-logo logo-3">
+            </div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Bienvenido a VISAN</h1>
+            <p class="hero-subtitle">Descubre productos naturales para tu bienestar</p>
+            <button class="cta-button" onclick="scrollToSection('products')">
+                <i class="fas fa-leaf"></i>
+                Explora nuestros productos naturales
+            </button>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Nuestras Categorías</h2>
+            <div class="categories-grid">
+                <div class="category-card" data-category="belleza">
+                    <div class="category-icon">💄</div>
+                    <h3>Belleza y Cuidado Femenino</h3>
+                    <p>Colágeno, biotina y productos para el cuidado femenino</p>
+                </div>
+                <div class="category-card" data-category="articulaciones">
+                    <div class="category-icon">🦴</div>
+                    <h3>Articulaciones y Huesos</h3>
+                    <p>Suplementos para la movilidad y salud ósea</p>
+                </div>
+                <div class="category-card" data-category="energia">
+                    <div class="category-icon">💪</div>
+                    <h3>Energía y Rendimiento</h3>
+                    <p>Proteínas, aminoácidos y suplementos deportivos</p>
+                </div>
+                <div class="category-card" data-category="peso">
+                    <div class="category-icon">🧘‍♀️</div>
+                    <h3>Control de Peso</h3>
+                    <p>Productos detox y para el control de peso</p>
+                </div>
+                <div class="category-card" data-category="digestiva">
+                    <div class="category-icon">🌿</div>
+                    <h3>Salud Digestiva</h3>
+                    <p>Productos naturales para el bienestar digestivo</p>
+                </div>
+                <div class="category-card" data-category="concentracion">
+                    <div class="category-icon">🧠</div>
+                    <h3>Concentración y Sueño</h3>
+                    <p>Suplementos para la mente y el descanso</p>
+                </div>
+                <div class="category-card" data-category="cardio">
+                    <div class="category-icon">❤️</div>
+                    <h3>Cardio y Circulación</h3>
+                    <p>Omega 3, resveratrol y salud cardiovascular</p>
+                </div>
+                <div class="category-card" data-category="vitaminas">
+                    <div class="category-icon">💊</div>
+                    <h3>Vitaminas y Minerales</h3>
+                    <p>Complejos vitamínicos y minerales esenciales</p>
+                </div>
+                <div class="category-card" data-category="kids">
+                    <div class="category-icon">👶</div>
+                    <h3>Kids</h3>
+                    <p>Productos especializados para niños</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">Nuestros Productos</h2>
+            
+            <!-- Filters -->
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="category-filter">Categoría:</label>
+                    <select id="category-filter">
+                        <option value="">Todas las categorías</option>
+                        <option value="belleza">Belleza y Cuidado Femenino</option>
+                        <option value="articulaciones">Articulaciones y Huesos</option>
+                        <option value="energia">Energía y Rendimiento</option>
+                        <option value="peso">Control de Peso</option>
+                        <option value="digestiva">Salud Digestiva</option>
+                        <option value="concentracion">Concentración y Sueño</option>
+                        <option value="cardio">Cardio y Circulación</option>
+                        <option value="vitaminas">Vitaminas y Minerales</option>
+                        <option value="kids">Kids</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="sort-filter">Ordenar por:</label>
+                    <select id="sort-filter">
+                        <option value="name">Nombre</option>
+                        <option value="price-low">Precio más bajo</option>
+                        <option value="price-high">Precio más alto</option>
+                        <option value="bestseller">Más vendidos</option>
+                    </select>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Buscar productos...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers Section -->
+    <section class="best-sellers">
+        <div class="container">
+            <h2 class="section-title">Más Vendidos</h2>
+            <div class="carousel">
+                <div class="carousel-container">
+                    <div class="carousel-track" id="carousel-track">
+                        <div class="product-item">
+                            <img src="https://res.cloudinary.com/dkrx51gvm/image/upload/v1761611916/Collagener_f8eswc.jpg" alt="Producto más vendido">
+                        </div>
+                        <div class="product-item">
+                            <img src="https://res.cloudinary.com/dkrx51gvm/image/upload/v1761611847/Collagen_peptides_erq2jj.jpg" alt="Producto más vendido">
+                        </div>
+                        <div class="product-item">
+                            <img src="https://res.cloudinary.com/dkrx51gvm/image/upload/v1761611847/Collagen_Biotin_60_bzzgfy.jpg" alt="Producto más vendido">
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-btn prev" id="prev-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-btn next" id="next-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotions Section -->
+    <section id="promotions" class="promotions">
+        <div class="container">
+            <h2 class="section-title">Promociones del Mes</h2>
+            <div class="promotion-banner">
+                <div class="promotion-content">
+                    <h3>¡Aprovecha nuestras ofertas especiales!</h3>
+                    <p>Descuentos increíbles en productos seleccionados</p>
+                    <div class="countdown" id="countdown">
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="days">00</span>
+                            <span class="countdown-label">Días</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="hours">00</span>
+                            <span class="countdown-label">Horas</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="minutes">00</span>
+                            <span class="countdown-label">Minutos</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="seconds">00</span>
+                            <span class="countdown-label">Segundos</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="promotion-image">
+                    <img src="https://res.cloudinary.com/dkrx51gvm/image/upload/v1761612185/ChatGPT_Image_27_oct_2025_19_42_52_kt7isf.png" alt="Promoción VISAN">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Excelente calidad en todos los productos. El colágeno ha mejorado notablemente mi piel."</p>
+                    <div class="testimonial-author">
+                        <strong>María González</strong>
+                        <span>Cliente desde 2023</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Los productos de VISAN han cambiado mi rutina de bienestar. Altamente recomendados."</p>
+                    <div class="testimonial-author">
+                        <strong>Carlos Rodríguez</strong>
+                        <span>Cliente desde 2022</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"La atención al cliente es excepcional y los productos llegan en perfecto estado."</p>
+                    <div class="testimonial-author">
+                        <strong>Ana Martínez</strong>
+                        <span>Cliente desde 2023</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recipes Section -->
+    <section id="recipes" class="recipes">
+        <div class="container">
+            <h2 class="section-title">Recetas Saludables</h2>
+            <div class="recipes-grid">
+                <div class="recipe-card" onclick="window.open('https://youtube.com/shorts/H9o0TE9d9nA?si=BGxU7z1VYqX1lsQI', '_blank')">
+                    <div class="recipe-image">
+                        <img src="https://res.cloudinary.com/dkrx51gvm/image/upload/v1761427622/ISO_BLANCO_jejqmw.png" alt="Desayuno Saludable">
+                    </div>
+                    <div class="recipe-content">
+                        <h3>Desayuno Saludable</h3>
+                        <p>Ideal para comenzar tu día con energía y vitalidad</p>
+                        <div class="recipe-tags">
+                            <span class="tag">Saludable</span>
+                            <span class="tag">Nutritivo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wellness Section -->
+    <section id="wellness" class="wellness">
+        <div class="container">
+            <h2 class="section-title">Ejercicios y Bienestar</h2>
+            <div class="wellness-grid">
+                <div class="wellness-card">
+                    <div class="wellness-icon">🧘‍♀️</div>
+                    <h3>Meditación Matutina</h3>
+                    <p>Rutina de 10 minutos para empezar el día con calma</p>
+                    <button class="wellness-btn">Ver Rutina</button>
+                </div>
+                <div class="wellness-card">
+                    <div class="wellness-icon">🏃‍♀️</div>
+                    <h3>Ejercicios de Estiramiento</h3>
+                    <p>Movimientos suaves para mejorar la flexibilidad</p>
+                    <button class="wellness-btn">Ver Ejercicios</button>
+                </div>
+                <div class="wellness-card">
+                    <div class="wellness-icon">💤</div>
+                    <h3>Hábitos para Dormir Mejor</h3>
+                    <p>Tips para mejorar la calidad del sueño</p>
+                    <button class="wellness-btn">Ver Consejos</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section id="videos" class="videos">
+        <div class="container">
+            <h2 class="section-title">Videos</h2>
+            <div class="video-categories">
+                <button class="video-category-btn active" data-category="all">Todos</button>
+                <button class="video-category-btn" data-category="testimonios">Testimonios</button>
+                <button class="video-category-btn" data-category="tutoriales">Cómo usar</button>
+                <button class="video-category-btn" data-category="consejos">Consejos VISAN</button>
+            </div>
+            <div class="videos-grid">
+                <div class="video-card" data-category="testimonios" onclick="window.open('https://vt.tiktok.com/ZSU3XJL2o/', '_blank')">
+                    <div class="video-thumbnail">
+                        <img src="https://res.cloudinary.com/dkrx51gvm/image/upload/v1761427622/ISO_BLANCO_jejqmw.png" alt="Testimonio">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <h3>Testimonio aceite de Clorofila</h3>
+                    <p>Compartiendo experiencias con nuestros productos</p>
+                </div>
+                <div class="video-card" data-category="tutoriales" onclick="window.open('https://vt.tiktok.com/ZSyJ7myht/', '_blank')">
+                    <div class="video-thumbnail">
+                        <img src="https://res.cloudinary.com/dkrx51gvm/image/upload/v1761427622/ISO_NEGRO_s8cnaj.png" alt="Tutorial">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <h3>Colágeno Marino</h3>
+                    <p>Información sobre nuestro producto estrella</p>
+                </div>
+                <div class="video-card" data-category="consejos" onclick="window.open('https://vt.tiktok.com/ZSyJ7VuEN/', '_blank')">
+                    <div class="video-thumbnail">
+                        <img src="https://res.cloudinary.com/dkrx51gvm/image/upload/v1761427622/ISO_ORIGINAL_xbz3cz.png" alt="Consejo">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <h3>Salud Articular</h3>
+                    <p>Consejos para mantener articulaciones saludables</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="https://res.cloudinary.com/dkrx51gvm/image/upload/v1761427624/ORIGINAL_ir2uhr.png" alt="VISAN Logo" class="footer-logo">
+                    <p>Productos naturales para tu bienestar</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/visancol24" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@visancol24" target="_blank" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#home">Inicio</a></li>
+                        <li><a href="#products">Productos</a></li>
+                        <li><a href="#recipes">Recetas</a></li>
+                        <li><a href="#wellness">Bienestar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-envelope"></i> visancol24@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> 3024961888</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Cúcuta, Norte de Santander, Colombia</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Sé VIP Visan</h3>
+                    <p>Recibe recetas y promociones</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Tu email">
+                        <button type="submit">Suscribirse</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 VISAN. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart -->
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-sidebar">
+            <div class="cart-header">
+                <h3>Carrito de Compras</h3>
+                <button class="close-cart" id="close-cart">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items will be loaded here -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <strong>Total: $<span id="cart-total">0</span></strong>
+                </div>
+                <button class="checkout-btn">Proceder al Pago</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Button -->
+    <button class="cart-button" id="cart-button">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cart-count">0</span>
+    </button>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <div class="chatbot-toggle" id="chatbot-toggle">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">
+                <h3>Asistente VISAN</h3>
+                <button class="close-chatbot" id="close-chatbot">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot-message">
+                    <p>¡Hola! Soy tu asistente virtual de VISAN. ¿En qué puedo ayudarte hoy?</p>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbot-input" placeholder="Escribe tu mensaje...">
+                <button id="send-message">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
